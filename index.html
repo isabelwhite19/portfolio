@@ -1,206 +1,649 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Your Name – Portfolio</title>
-  <meta name="description" content="Portfolio of p5.js sketches and other projects." />
+
+  <title>Isabel White | Creative Portfolio</title>
+
+  <meta name="description" content="Isabel White's creative portfolio featuring multimedia production, photography, video editing, graphic design, creative direction, and interactive media." />
+
   <style>
-    :root{
-      --bg:#0b0d10;--card:#11151a;--ink:#e8eef6;--muted:#b0b8c3;--pop:#6dd6ff;--accent:#9bffaf;
-      --radius:18px;--shadow:0 10px 30px rgba(0,0,0,.35)
+    :root {
+      --bg: #0b0d10;
+      --card: #11151a;
+      --ink: #e8eef6;
+      --muted: #b0b8c3;
+      --pop: #6dd6ff;
+      --accent: #9bffaf;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
     }
-    *{box-sizing:border-box}
-    html,body{margin:0;background:linear-gradient(180deg,#0b0d10 0%, #0e1116 100%);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif}
-    a{color:var(--pop);text-decoration:none}
-    a:hover{text-decoration:underline}
-    .wrap{max-width:1100px;margin:0 auto;padding:28px}
-    header{display:grid;gap:12px;align-items:center;grid-template-columns:auto 1fr auto;flex-wrap:wrap}
-    .avatar{width:70px;height:70px;border-radius:50%;border:2px solid rgba(255,255,255,.08);box-shadow:var(--shadow);object-fit:cover}
-    .title h1{font-size:28px;margin:0}
-    .title p{margin:2px 0 0;color:var(--muted)}
-    .links a{display:inline-block;margin-left:10px;padding:8px 12px;border-radius:999px;background:#141a22;border:1px solid rgba(255,255,255,.06)}
 
-    .hero{margin:28px 0;padding:20px 22px;border-radius:var(--radius);background:radial-gradient(80% 100% at 0% 0%, rgba(109,214,255,.15), transparent 60%),
-           radial-gradient(80% 120% at 100% 0%, rgba(155,255,175,.12), transparent 60%), var(--card);box-shadow:var(--shadow)}
-    .hero h2{margin:0 0 6px;font-size:24px}
-    .hero p{margin:0;color:var(--muted)}
+    * { box-sizing: border-box; }
 
-    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0}
-    .tab{padding:8px 12px;border-radius:999px;background:#151a22;border:1px solid rgba(255,255,255,.06);cursor:pointer;color:var(--muted)}
-    .tab.active{background:linear-gradient(90deg, rgba(109,214,255,.2), rgba(155,255,175,.18));color:var(--ink);border-color:rgba(255,255,255,.14)}
+    html, body {
+      margin: 0;
+      background: linear-gradient(180deg,#0b0d10,#0e1116);
+      color: var(--ink);
+      font: 16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    }
 
-    .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
-    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
-    .thumb{position:relative;aspect-ratio:16/10;background:#0e1319;display:flex;align-items:center;justify-content:center}
-    .thumb img{width:100%;height:100%;object-fit:cover}
-    .thumb iframe{width:100%;height:100%;border:0}
-    .badge{position:absolute;top:10px;left:10px;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1);font-size:12px}
-    .body{padding:14px 14px 18px}
-    .body h3{margin:0 0 6px;font-size:18px}
-    .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-    .tag{font-size:12px;color:var(--muted);padding:4px 8px;border:1px solid rgba(255,255,255,.08);border-radius:999px}
-    .meta{margin-top:10px;color:var(--muted);font-size:14px}
+    a {
+      color: var(--pop);
+      text-decoration: none;
+    }
 
-    footer{margin:36px 0 14px;color:var(--muted);text-align:center}
-    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: 1100px;
+      margin: auto;
+      padding: 28px;
+    }
+
+    header {
+      display: grid;
+      gap: 16px;
+      align-items: center;
+      grid-template-columns: auto 1fr auto;
+    }
+
+    .avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      object-fit: cover;
+    }
+
+    .title h1 {
+      font-size: 28px;
+      margin: 0;
+    }
+
+    .title p {
+      margin: 2px 0 0;
+      color: var(--muted);
+    }
+
+    .links a {
+      display: inline-block;
+      margin-left: 7px;
+      margin-bottom: 5px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #141a22;
+      border: 1px solid rgba(255,255,255,.06);
+    }
+
+    .hero {
+      margin: 30px 0;
+      padding: 28px;
+      border-radius: var(--radius);
+      background:
+        radial-gradient(80% 100% at 0% 0%,rgba(109,214,255,.15),transparent 60%),
+        radial-gradient(80% 120% at 100% 0%,rgba(155,255,175,.12),transparent 60%),
+        var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .hero h2 {
+      margin: 0 0 10px;
+      font-size: 27px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 800px;
+    }
+
+    .hero .intro {
+      margin-top: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 28px 0;
+    }
+
+    .tab {
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: #151a22;
+      border: 1px solid rgba(255,255,255,.06);
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tab.active {
+      background: linear-gradient(90deg,rgba(109,214,255,.2),rgba(155,255,175,.18));
+      color: var(--ink);
+      border-color: rgba(255,255,255,.14);
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform .2s ease;
+    }
+
+    .card:hover { transform: translateY(-4px); }
+
+    .thumb {
+      position: relative;
+      aspect-ratio: 16/10;
+      background: #0e1319;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumb iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.65);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,.1);
+      font-size: 12px;
+    }
+
+    .body { padding: 16px 16px 20px; }
+
+    .body h3 {
+      margin: 0 0 7px;
+      font-size: 18px;
+    }
+
+    .body p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .tag {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 4px 9px;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 999px;
+    }
+
+    .section-title {
+      margin: 38px 0 14px;
+      font-size: 22px;
+    }
+
+    .about {
+      background: var(--card);
+      padding: 24px;
+      border-radius: var(--radius);
+      margin-top: 35px;
+      box-shadow: var(--shadow);
+    }
+
+    .about p { color: var(--muted); }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 15px;
+    }
+
+    .skill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #19212b;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    footer {
+      margin: 40px 0 14px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media(max-width:750px) {
+      header {
+        grid-template-columns: auto 1fr;
+      }
+
+      .links {
+        grid-column: 1 / -1;
+      }
+
+      .links a { margin-left: 0; margin-right: 5px; }
+    }
   </style>
 </head>
+
 <body>
-  <div class="wrap">
-    <header>
-      <img class="avatar" src="https://picsum.photos/160?random=7" alt="avatar"/>
-      <div class="title">
-        <h1>Your Name</h1>
-        <p>Designer • Developer • Student — showcasing p5.js sketches and other works</p>
-      </div>
-      <nav class="links" aria-label="social links">
-        <a href="#">Resume</a>
-        <a href="#">GitHub</a>
-        <a href="#">LinkedIn</a>
-        <a href="#">Email</a>
-      </nav>
-    </header>
+<div class="wrap">
 
-    <section class="hero">
-      <h2>Hi! I make playful, interactive things.</h2>
-      <p>Below are my p5.js experiments and a few non-code projects. Everything here runs on GitHub Pages and is easy to update.</p>
-    </section>
+  <!-- HEADER -->
+  <header>
+    <img class="avatar"
+      src="assets/isabel-photo.jpg"
+      alt="Isabel White" />
 
-    <div class="tabs" role="tablist">
-      <button class="tab active" data-filter="all" role="tab" aria-selected="true">All</button>
-      <button class="tab" data-filter="p5" role="tab">p5.js</button>
-      <button class="tab" data-filter="other" role="tab">Other</button>
+    <div class="title">
+      <h1>Isabel White</h1>
+      <p>Multimedia Producer • Creative Storyteller • Digital Media Graduate Student</p>
     </div>
 
-    <section class="grid" id="grid" aria-live="polite"></section>
-    <footer>© <span id="y"></span> Your Name • Built with plain HTML/CSS/JS • Hosted on GitHub Pages</footer>
+    <nav class="links" aria-label="Social links">
+      <a href="assets/Isabel-White-Resume.pdf" target="_blank">Resume</a>
+      <a href="https://www.linkedin.com/in/isabelrwhite/" target="_blank">LinkedIn</a>
+      <a href="https://isabelwhiteportfolio.wixsite.com/portfolio" target="_blank">Portfolio</a>
+      <a href="mailto:YOUR_EMAIL_HERE">Email</a>
+    </nav>
+  </header>
+
+
+  <!-- INTRODUCTION -->
+  <section class="hero">
+    <h2>Hi, I'm Isabel! Welcome to my creative space.</h2>
+
+    <p>
+      I'm a multimedia producer and creative storyteller passionate about
+      bringing ideas to life through visual media, digital experiences,
+      and creative production.
+    </p>
+
+    <p class="intro">
+      With a background in Media Production and Management and a minor
+      in Business from the University of Central Florida, I'm currently
+      pursuing my M.A. in Digital Media at UCF. My work explores the
+      intersection of creativity, technology, storytelling, and audience
+      engagement.
+    </p>
+
+    <p class="intro">
+      From behind-the-scenes production and video editing to photography,
+      graphic design, and interactive media, I love finding new ways
+      to tell stories and create meaningful experiences.
+    </p>
+  </section>
+
+
+  <!-- PROJECT FILTERS -->
+  <h2 class="section-title">My Creative Work</h2>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-filter="all">All Projects</button>
+    <button class="tab" data-filter="p5">Creative Coding</button>
+    <button class="tab" data-filter="video">Video Production</button>
+    <button class="tab" data-filter="photo">Photography</button>
+    <button class="tab" data-filter="design">Graphic Design</button>
+    <button class="tab" data-filter="other">Other Work</button>
   </div>
 
+  <section class="grid" id="grid" aria-live="polite"></section>
+
+
+  <!-- ABOUT -->
+  <section class="about">
+    <h2>A Little More About Me</h2>
+
+    <p>
+      I'm interested in the ways media, technology, and creativity
+      influence how people connect with stories. I enjoy working
+      collaboratively, developing creative concepts, producing
+      visual content, and bringing projects from an initial idea
+      to a finished product.
+    </p>
+
+    <p>
+      Outside of production, I'm interested in entertainment,
+      music, digital culture, social media, and the ever-evolving
+      creative industry.
+    </p>
+
+    <h3>Education</h3>
+
+    <p>
+      <strong>University of Central Florida</strong><br>
+      M.A. in Digital Media — Current Graduate Student<br>
+      B.A. in Media Production and Management<br>
+      Minor in Business
+    </p>
+
+    <h3>Experience & Creative Skills</h3>
+
+    <div class="skills">
+      <span class="skill">Video Production</span>
+      <span class="skill">Video Editing</span>
+      <span class="skill">Photography</span>
+      <span class="skill">Creative Direction</span>
+      <span class="skill">Graphic Design</span>
+      <span class="skill">Social Media Strategy</span>
+      <span class="skill">Content Production</span>
+      <span class="skill">Event Production</span>
+      <span class="skill">Interactive Media</span>
+      <span class="skill">Creative Coding</span>
+      <span class="skill">Storytelling</span>
+      <span class="skill">Project Management</span>
+    </div>
+
+    <h3>Software & Tools</h3>
+
+    <div class="skills">
+      <span class="skill">Adobe Premiere Pro</span>
+      <span class="skill">Canva</span>
+      <span class="skill">p5.js</span>
+      <span class="skill">Max/MSP</span>
+      <span class="skill">iMovie</span>
+      <span class="skill">DSLR Photography</span>
+    </div>
+
+    <h3>Professional Experience</h3>
+
+    <p>
+      <strong>UCF Athletics</strong> — Technical Director / Production Intern
+      <br>
+      <strong>Campus Activities Board (CAB)</strong> — Content Manager
+      <br>
+      <strong>WUCF PBS</strong> — Digital Media / Digital Production Intern
+      <br>
+      <strong>Her Campus UCF</strong> — Senior Editor & Chapter Editor
+      <br>
+      <strong>Orlando Fringe</strong> — Administrative & Production/Marketing Intern
+    </p>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    © <span id="year"></span> Isabel White
+    • Designed with HTML, CSS & JavaScript
+  </footer>
+
+</div>
+
+
 <script>
-// ==== HOW TO ADD PROJECTS =====================================================
-// Each entry below becomes a card automatically.
-// type: "p5" renders an iframe (use the p5 Web Editor "Share → Embed" URL, or an exported sketch folder path like "sketches/my-sim/index.html");
-// type: "other" renders an image and a link to any page (PDF, itch.io, YouTube, Figma, etc.)
-// thumb: optional image shown before an iframe loads (helps performance). If omitted for p5, the iframe loads directly.
-// tags: optional list of labels.
-// ==============================================================================
+
+// ======================================================
+// PROJECTS
+// Add your own project links and images below.
+// ======================================================
+
 const PROJECTS = [
+
   {
-    title: "Bubbles",
+    title: "Weather of Regret",
     type: "p5",
-    embed: "https://editor.p5js.org/hello-p5/embed/SkYfz7kXo", // replace with your embed OR local path
-    thumb: "https://picsum.photos/800/500?random=1",
-    desc: "Mouse/touch to spawn bubbles.",
-    tags: ["p5.js", "animation"]
+    category: "p5",
+    img: "assets/weather-of-regret.jpg",
+    link: "",
+    desc: "An interactive exploration of emotional landscapes, memory, and unpredictability. Seven personal memories influence randomized atmospheric compositions, creating a different experience with every viewing.",
+    tags: ["p5.js", "Creative Coding", "Interactive Media"]
   },
+
   {
-    title: "Rock–Paper–Scissors",
-    type: "p5",
-    embed: "sketches/rps/index.html", // works when you export a sketch into /sketches/rps/
-    desc: "Simple game demo.",
-    tags: ["p5.js", "game"]
-  },
-  {
-    title: "Poster Study",
+    title: "Max Interactive Music Patch",
     type: "other",
-    link: "assets/poster-full.jpg",
-    img: "assets/poster-thumb.jpg",
-    desc: "Typography + layout experiment.",
-    tags: ["graphic design"]
+    category: "p5",
+    img: "assets/max-patch.jpg",
+    link: "",
+    desc: "An interactive audiovisual experiment created in Max, exploring the relationship between music, sound, and digital interaction.",
+    tags: ["Max/MSP", "Interactive Art", "Sound"]
   },
+
   {
-    title: "Devlog: Procedural Trees",
+    title: "After The Show",
     type: "other",
-    link: "https://yourblog.example.com/proc-trees",
-    img: "https://picsum.photos/800/500?random=4",
-    desc: "Write‑up with images and code snippets.",
-    tags: ["writeup", "procedural"]
+    category: "video",
+    img: "assets/after-the-show.jpg",
+    link: "",
+    desc: "A creative media project showcasing storytelling through video production and post-production.",
+    tags: ["Video Production", "Editing", "Storytelling"]
+  },
+
+  {
+    title: "CAB Creative Productions",
+    type: "other",
+    category: "video",
+    img: "assets/cab-production.jpg",
+    link: "",
+    desc: "Promotional video production and creative content for UCF Campus Activities Board events, including Pegasus Palooza, UCFest, and Fright Knight.",
+    tags: ["Content Production", "Video", "Social Media"]
+  },
+
+  {
+    title: "WUCF Video Editing",
+    type: "other",
+    category: "video",
+    img: "assets/wucf.jpg",
+    link: "",
+    desc: "Video editing and digital media content created for WUCF, a PBS-affiliated public media station.",
+    tags: ["Premiere Pro", "Post-Production", "Public Media"]
+  },
+
+  {
+    title: "Event & Concert Photography",
+    type: "other",
+    category: "photo",
+    img: "assets/event-photography.jpg",
+    link: "",
+    desc: "Capturing live events, performances, and memorable moments through event and concert photography.",
+    tags: ["Photography", "Events", "Visual Storytelling"]
+  },
+
+  {
+    title: "Creative Direction & Fashion",
+    type: "other",
+    category: "photo",
+    img: "assets/fashion-photography.jpg",
+    link: "",
+    desc: "Creative concepts, visual direction, and photography exploring fashion, aesthetics, and visual identity.",
+    tags: ["Creative Direction", "Photography", "Fashion"]
+  },
+
+  {
+    title: "Graphic Design & Branding",
+    type: "other",
+    category: "design",
+    img: "assets/graphic-design.jpg",
+    link: "",
+    desc: "Visual design, promotional graphics, and digital assets developed for creative campaigns and events.",
+    tags: ["Graphic Design", "Canva", "Branding"]
+  },
+
+  {
+    title: "Her Campus Editorial",
+    type: "other",
+    category: "other",
+    img: "assets/her-campus.jpg",
+    link: "",
+    desc: "Editorial writing, content development, and editing for a collegiate media publication, collaborating with writers and editors.",
+    tags: ["Editorial", "Writing", "Content Strategy"]
   }
+
 ];
 
-// ===== RENDER ================================================================
-const grid = document.getElementById('grid');
-const tabs = document.querySelectorAll('.tab');
-const year = document.getElementById('y');
-year.textContent = new Date().getFullYear();
-let currentFilter = 'all';
 
-function card(project){
-  const isP5 = project.type === 'p5';
-  const el = document.createElement('article');
-  el.className = 'card';
+// ======================================================
+// RENDER PROJECT CARDS
+// ======================================================
 
-  const thumb = document.createElement('div');
-  thumb.className = 'thumb';
-  const badge = document.createElement('span');
-  badge.className = 'badge';
-  badge.textContent = isP5 ? 'p5.js' : 'Project';
+const grid = document.getElementById("grid");
+const tabs = document.querySelectorAll(".tab");
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+let currentFilter = "all";
+
+
+function createCard(project) {
+
+  const card = document.createElement("article");
+  card.className = "card";
+
+  const thumb = document.createElement("div");
+  thumb.className = "thumb";
+
+  const badge = document.createElement("span");
+  badge.className = "badge";
+  badge.textContent = project.category === "p5"
+    ? "Creative Coding"
+    : project.category === "video"
+    ? "Video Production"
+    : project.category === "photo"
+    ? "Photography"
+    : project.category === "design"
+    ? "Graphic Design"
+    : "Creative Project";
+
   thumb.appendChild(badge);
 
-  if(isP5){
-    if(project.thumb){
-      // Lazy trap: click to load iframe, improves performance
-      const img = document.createElement('img');
-      img.src = project.thumb; img.alt = project.title;
-      thumb.appendChild(img);
-      thumb.style.cursor = 'pointer';
-      thumb.title = 'Click to load';
-      thumb.addEventListener('click', ()=>{
-        thumb.innerHTML = '';
-        thumb.appendChild(badge);
-        const ifr = document.createElement('iframe');
-        ifr.loading = 'lazy';
-        ifr.src = project.embed;
-        thumb.appendChild(ifr);
-      }, { once:true });
-    } else {
-      const ifr = document.createElement('iframe');
-      ifr.loading = 'lazy';
-      ifr.src = project.embed;
-      thumb.appendChild(ifr);
-    }
-  } else {
-    const img = document.createElement('img');
-    img.src = project.img; img.alt = project.title;
-    thumb.appendChild(img);
-  }
+  const img = document.createElement("img");
+  img.src = project.img;
+  img.alt = project.title;
 
-  const body = document.createElement('div');
-  body.className = 'body';
-  const h3 = document.createElement('h3'); h3.textContent = project.title; body.appendChild(h3);
-  const meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = project.desc || ''; body.appendChild(meta);
+  img.onerror = () => {
+    img.style.display = "none";
+  };
 
-  if(project.tags?.length){
-    const tags = document.createElement('div'); tags.className = 'tags';
-    project.tags.forEach(t=>{ const span=document.createElement('span'); span.className='tag'; span.textContent=t; tags.appendChild(span); });
+  thumb.appendChild(img);
+
+  const body = document.createElement("div");
+  body.className = "body";
+
+  const title = document.createElement("h3");
+  title.textContent = project.title;
+
+  const description = document.createElement("p");
+  description.textContent = project.desc;
+
+  body.appendChild(title);
+  body.appendChild(description);
+
+  if (project.tags?.length) {
+
+    const tags = document.createElement("div");
+    tags.className = "tags";
+
+    project.tags.forEach(tag => {
+
+      const span = document.createElement("span");
+      span.className = "tag";
+      span.textContent = tag;
+
+      tags.appendChild(span);
+
+    });
+
     body.appendChild(tags);
   }
 
-  el.appendChild(thumb); el.appendChild(body);
+  card.appendChild(thumb);
+  card.appendChild(body);
 
-  if(isP5 && project.embed){ el.addEventListener('click', ()=> window.open(project.embed,'_blank')); el.style.cursor='pointer'; }
-  if(!isP5 && project.link){ el.addEventListener('click', ()=> window.open(project.link,'_blank')); el.style.cursor='pointer'; }
-  return el;
+  if (project.link) {
+    card.style.cursor = "pointer";
+
+    card.addEventListener("click", () => {
+      window.open(project.link, "_blank", "noopener");
+    });
+  }
+
+  return card;
 }
 
-function render(){
-  grid.innerHTML = '';
-  PROJECTS.filter(p=> currentFilter==='all' || p.type===currentFilter)
-          .forEach(p=> grid.appendChild(card(p)));
-}
 
-render();
+// ======================================================
+// FILTER PROJECTS
+// ======================================================
 
-// Tabs
-for(const t of tabs){
-  t.addEventListener('click', ()=>{
-    tabs.forEach(x=> x.classList.remove('active'));
-    t.classList.add('active');
-    currentFilter = t.dataset.filter;
-    render();
+function renderProjects() {
+
+  grid.innerHTML = "";
+
+  const filtered = PROJECTS.filter(project =>
+    currentFilter === "all" ||
+    project.category === currentFilter
+  );
+
+  filtered.forEach(project => {
+    grid.appendChild(createCard(project));
   });
+
 }
+
+renderProjects();
+
+
+// ======================================================
+// TAB INTERACTIONS
+// ======================================================
+
+tabs.forEach(tab => {
+
+  tab.addEventListener("click", () => {
+
+    tabs.forEach(item => {
+      item.classList.remove("active");
+      item.setAttribute("aria-selected", "false");
+    });
+
+    tab.classList.add("active");
+    tab.setAttribute("aria-selected", "true");
+
+    currentFilter = tab.dataset.filter;
+
+    renderProjects();
+
+  });
+
+});
+
 </script>
+
 </body>
 </html>
