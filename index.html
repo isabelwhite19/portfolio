@@ -6,7 +6,7 @@
 
   <title>Isabel White | Creative Coding Portfolio</title>
 
-  <meta name="description" content="Isabel White's creative coding portfolio featuring p5.js sketches, WebGL scenes, interactive media, and Max/MSP patches." />
+  <meta name="description" content="Isabel White's creative coding portfolio featuring p5.js sketches, WebGL scenes, and interactive media." />
 
   <style>
     :root {
@@ -105,7 +105,7 @@
     }
 
     .other-work-banner {
-      margin-bottom: 22px;
+      margin-bottom: 24px;
       padding: 18px 22px;
       border-radius: var(--radius);
       background: #141a22;
@@ -144,29 +144,6 @@
     .btn-link:hover {
       text-decoration: none;
       border-color: rgba(109,214,255,.45);
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 20px 0 28px;
-    }
-
-    .tab {
-      padding: 9px 14px;
-      border-radius: 999px;
-      background: #151a22;
-      border: 1px solid rgba(255,255,255,.06);
-      cursor: pointer;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .tab.active {
-      background: linear-gradient(90deg,rgba(109,214,255,.2),rgba(155,255,175,.18));
-      color: var(--ink);
-      border-color: rgba(255,255,255,.14);
     }
 
     .grid {
@@ -325,7 +302,7 @@
 
     <p>
       This page highlights my creative coding projects, interactive sketches,
-      and audiovisual experiments built with p5.js, WebGL, and Max/MSP.
+      and audiovisual experiments built with p5.js and WebGL.
     </p>
 
     <p class="intro">
@@ -352,12 +329,6 @@
       Video production, photography, graphic design, and editorial projects are showcased over on my portfolio website.
     </p>
     <a class="btn-link" href="https://isabelwhiteportfolio.wixsite.com/portfolio" target="_blank">Visit Main Portfolio</a>
-  </div>
-
-  <div class="tabs" role="tablist">
-    <button class="tab active" data-filter="all">All Coding Work</button>
-    <button class="tab" data-filter="p5">p5.js</button>
-    <button class="tab" data-filter="max">Max/MSP</button>
   </div>
 
   <section class="grid" id="grid" aria-live="polite"></section>
@@ -388,7 +359,6 @@
     <div class="skills">
       <span class="skill">p5.js</span>
       <span class="skill">WebGL</span>
-      <span class="skill">Max/MSP</span>
       <span class="skill">Creative Coding</span>
       <span class="skill">Interactive Media</span>
       <span class="skill">Game Design</span>
@@ -399,7 +369,6 @@
 
     <div class="skills">
       <span class="skill">p5.js</span>
-      <span class="skill">Max/MSP</span>
       <span class="skill">Adobe Premiere Pro</span>
       <span class="skill">Canva</span>
       <span class="skill">DSLR Photography</span>
@@ -433,7 +402,6 @@
 const PROJECTS = [
   {
     title: "The Developing Room",
-    category: "p5",
     img: "TheDevelopingRoomCover.png",
     link: "https://isabelwhite19.github.io/The-Developing-Room/",
     desc: "An interactive browser-based darkroom experience guiding users through analog film processing stages with step-by-step visual cues, timers, and clean instructional graphics.",
@@ -441,7 +409,6 @@ const PROJECTS = [
   },
   {
     title: "Weather of Regret",
-    category: "p5",
     img: "WeatherofRegretCover.png",
     link: "https://isabelwhite19.github.io/Weather-of-Regret/",
     desc: "An interactive exploration of emotional landscapes, memory, and unpredictability. Seven personal memories influence randomized atmospheric compositions, creating a different experience with every viewing.",
@@ -449,7 +416,6 @@ const PROJECTS = [
   },
   {
     title: "Claw & Order: Special Cheese Unit",
-    category: "p5",
     img: "Claw&OrderCover.png",
     link: "https://isabelwhite19.github.io/Claw-Order-Special-Cheese-Unit/",
     desc: "A multi-level top-down stealth game where players draw movement paths to sneak past patrolling cats, navigate themed environments, and recover cheese.",
@@ -457,28 +423,16 @@ const PROJECTS = [
   },
   {
     title: "3D Moon",
-    category: "p5",
     img: "3DMoonCover.png",
     link: "https://isabelwhite19.github.io/3D-Moon/",
     desc: "An interactive 3D p5.js WebGL sky-orbit sketch around a procedurally textured moon with a background Earth, starfield, and ambient space audio.",
     tags: ["p5.js", "3D / WebGL", "Creative Coding"]
-  },
-  {
-    title: "Max Interactive Music Patch",
-    category: "max",
-    img: "assets/max-patch.jpg",
-    link: "",
-    desc: "An interactive audiovisual experiment created in Max, exploring the relationship between music, sound, and digital interaction.",
-    tags: ["Max/MSP", "Interactive Art", "Sound"]
   }
 ];
 
 const grid = document.getElementById("grid");
-const tabs = document.querySelectorAll(".tab");
 
 document.getElementById("year").textContent = new Date().getFullYear();
-
-let currentFilter = "all";
 
 function createCard(project) {
   const card = document.createElement("article");
@@ -489,7 +443,7 @@ function createCard(project) {
 
   const badge = document.createElement("span");
   badge.className = "badge";
-  badge.textContent = project.category === "max" ? "Max/MSP" : "p5.js";
+  badge.textContent = "p5.js";
 
   thumb.appendChild(badge);
 
@@ -544,33 +498,12 @@ function createCard(project) {
 
 function renderProjects() {
   grid.innerHTML = "";
-
-  const filtered = PROJECTS.filter(project =>
-    currentFilter === "all" ||
-    project.category === currentFilter
-  );
-
-  filtered.forEach(project => {
+  PROJECTS.forEach(project => {
     grid.appendChild(createCard(project));
   });
 }
 
 renderProjects();
-
-tabs.forEach(tab => {
-  tab.addEventListener("click", () => {
-    tabs.forEach(item => {
-      item.classList.remove("active");
-      item.setAttribute("aria-selected", "false");
-    });
-
-    tab.classList.add("active");
-    tab.setAttribute("aria-selected", "true");
-
-    currentFilter = tab.dataset.filter;
-    renderProjects();
-  });
-});
 </script>
 
 </body>
