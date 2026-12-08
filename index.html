@@ -404,13 +404,7 @@
 
 
 <script>
-
-// ======================================================
-// PROJECTS
-// ======================================================
-
 const PROJECTS = [
-
   {
     title: "The Developing Room",
     type: "p5",
@@ -420,7 +414,6 @@ const PROJECTS = [
     desc: "An interactive browser-based darkroom experience guiding users through analog film processing stages with step-by-step visual cues, timers, and clean instructional graphics.",
     tags: ["p5.js", "Creative Coding", "Interactive Media"]
   },
-
   {
     title: "Weather of Regret",
     type: "p5",
@@ -430,7 +423,6 @@ const PROJECTS = [
     desc: "An interactive exploration of emotional landscapes, memory, and unpredictability. Seven personal memories influence randomized atmospheric compositions, creating a different experience with every viewing.",
     tags: ["p5.js", "Creative Coding", "Interactive Media"]
   },
-
   {
     title: "Claw & Order: Special Cheese Unit",
     type: "p5",
@@ -440,7 +432,6 @@ const PROJECTS = [
     desc: "A multi-level top-down stealth game where players draw movement paths to sneak past patrolling cats, navigate themed environments, and recover cheese.",
     tags: ["p5.js", "Game Design", "Creative Coding"]
   },
-
   {
     title: "Max Interactive Music Patch",
     type: "other",
@@ -450,7 +441,6 @@ const PROJECTS = [
     desc: "An interactive audiovisual experiment created in Max, exploring the relationship between music, sound, and digital interaction.",
     tags: ["Max/MSP", "Interactive Art", "Sound"]
   },
-
   {
     title: "After The Show",
     type: "other",
@@ -460,7 +450,6 @@ const PROJECTS = [
     desc: "A creative media project showcasing storytelling through video production and post-production.",
     tags: ["Video Production", "Editing", "Storytelling"]
   },
-
   {
     title: "CAB Creative Productions",
     type: "other",
@@ -470,7 +459,6 @@ const PROJECTS = [
     desc: "Promotional video production and creative content for UCF Campus Activities Board events, including Pegasus Palooza, UCFest, and Fright Knight.",
     tags: ["Content Production", "Video", "Social Media"]
   },
-
   {
     title: "WUCF Video Editing",
     type: "other",
@@ -480,7 +468,6 @@ const PROJECTS = [
     desc: "Video editing and digital media content created for WUCF, a PBS-affiliated public media station.",
     tags: ["Premiere Pro", "Post-Production", "Public Media"]
   },
-
   {
     title: "Event & Concert Photography",
     type: "other",
@@ -490,7 +477,6 @@ const PROJECTS = [
     desc: "Capturing live events, performances, and memorable moments through event and concert photography.",
     tags: ["Photography", "Events", "Visual Storytelling"]
   },
-
   {
     title: "Creative Direction & Fashion",
     type: "other",
@@ -500,7 +486,6 @@ const PROJECTS = [
     desc: "Creative concepts, visual direction, and photography exploring fashion, aesthetics, and visual identity.",
     tags: ["Creative Direction", "Photography", "Fashion"]
   },
-
   {
     title: "Graphic Design & Branding",
     type: "other",
@@ -510,7 +495,6 @@ const PROJECTS = [
     desc: "Visual design, promotional graphics, and digital assets developed for creative campaigns and events.",
     tags: ["Graphic Design", "Canva", "Branding"]
   },
-
   {
     title: "Her Campus Editorial",
     type: "other",
@@ -520,25 +504,16 @@ const PROJECTS = [
     desc: "Editorial writing, content development, and editing for a collegiate media publication, collaborating with writers and editors.",
     tags: ["Editorial", "Writing", "Content Strategy"]
   }
-
 ];
-
-
-// ======================================================
-// RENDER PROJECT CARDS
-// ======================================================
 
 const grid = document.getElementById("grid");
 const tabs = document.querySelectorAll(".tab");
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
 
 let currentFilter = "all";
 
-
 function createCard(project) {
-
   const card = document.createElement("article");
   card.className = "card";
 
@@ -582,18 +557,14 @@ function createCard(project) {
   body.appendChild(description);
 
   if (project.tags?.length) {
-
     const tags = document.createElement("div");
     tags.className = "tags";
 
     project.tags.forEach(tag => {
-
       const span = document.createElement("span");
       span.className = "tag";
       span.textContent = tag;
-
       tags.appendChild(span);
-
     });
 
     body.appendChild(tags);
@@ -604,7 +575,6 @@ function createCard(project) {
 
   if (project.link) {
     card.style.cursor = "pointer";
-
     card.addEventListener("click", () => {
       window.open(project.link, "_blank", "noopener");
     });
@@ -613,13 +583,7 @@ function createCard(project) {
   return card;
 }
 
-
-// ======================================================
-// FILTER PROJECTS
-// ======================================================
-
 function renderProjects() {
-
   grid.innerHTML = "";
 
   const filtered = PROJECTS.filter(project =>
@@ -630,20 +594,12 @@ function renderProjects() {
   filtered.forEach(project => {
     grid.appendChild(createCard(project));
   });
-
 }
 
 renderProjects();
 
-
-// ======================================================
-// TAB INTERACTIONS
-// ======================================================
-
 tabs.forEach(tab => {
-
   tab.addEventListener("click", () => {
-
     tabs.forEach(item => {
       item.classList.remove("active");
       item.setAttribute("aria-selected", "false");
@@ -653,1273 +609,9 @@ tabs.forEach(tab => {
     tab.setAttribute("aria-selected", "true");
 
     currentFilter = tab.dataset.filter;
-
     renderProjects();
-
   });
-
 });
-
-</script>
-
-</body>
-</html>    a:hover { text-decoration: underline; }
-
-    .wrap {
-      max-width: 1100px;
-      margin: auto;
-      padding: 28px;
-    }
-
-    header {
-      display: grid;
-      gap: 16px;
-      align-items: center;
-      grid-template-columns: auto 1fr auto;
-    }
-
-    .avatar {
-      width: 76px;
-      height: 76px;
-      border-radius: 50%;
-      border: 2px solid rgba(255,255,255,.12);
-      box-shadow: var(--shadow);
-      object-fit: cover;
-    }
-
-    .title h1 {
-      font-size: 28px;
-      margin: 0;
-    }
-
-    .title p {
-      margin: 2px 0 0;
-      color: var(--muted);
-    }
-
-    .links a {
-      display: inline-block;
-      margin-left: 7px;
-      margin-bottom: 5px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: #141a22;
-      border: 1px solid rgba(255,255,255,.06);
-    }
-
-    .hero {
-      margin: 30px 0;
-      padding: 28px;
-      border-radius: var(--radius);
-      background:
-        radial-gradient(80% 100% at 0% 0%,rgba(109,214,255,.15),transparent 60%),
-        radial-gradient(80% 120% at 100% 0%,rgba(155,255,175,.12),transparent 60%),
-        var(--card);
-      box-shadow: var(--shadow);
-    }
-
-    .hero h2 {
-      margin: 0 0 10px;
-      font-size: 27px;
-    }
-
-    .hero p {
-      margin: 0;
-      color: var(--muted);
-      max-width: 800px;
-    }
-
-    .hero .intro {
-      margin-top: 14px;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 28px 0;
-    }
-
-    .tab {
-      padding: 9px 14px;
-      border-radius: 999px;
-      background: #151a22;
-      border: 1px solid rgba(255,255,255,.06);
-      cursor: pointer;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .tab.active {
-      background: linear-gradient(90deg,rgba(109,214,255,.2),rgba(155,255,175,.18));
-      color: var(--ink);
-      border-color: rgba(255,255,255,.14);
-    }
-
-    .grid {
-      display: grid;
-      gap: 18px;
-      grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,.06);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      transition: transform .2s ease;
-    }
-
-    .card:hover { transform: translateY(-4px); }
-
-    .thumb {
-      position: relative;
-      aspect-ratio: 16/10;
-      background: #0e1319;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .thumb iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      z-index: 2;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(0,0,0,.65);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255,255,255,.1);
-      font-size: 12px;
-    }
-
-    .body { padding: 16px 16px 20px; }
-
-    .body h3 {
-      margin: 0 0 7px;
-      font-size: 18px;
-    }
-
-    .body p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .tags {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-
-    .tag {
-      font-size: 12px;
-      color: var(--muted);
-      padding: 4px 9px;
-      border: 1px solid rgba(255,255,255,.08);
-      border-radius: 999px;
-    }
-
-    .section-title {
-      margin: 38px 0 14px;
-      font-size: 22px;
-    }
-
-    .about {
-      background: var(--card);
-      padding: 24px;
-      border-radius: var(--radius);
-      margin-top: 35px;
-      box-shadow: var(--shadow);
-    }
-
-    .about p { color: var(--muted); }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 15px;
-    }
-
-    .skill {
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: #19212b;
-      color: var(--ink);
-      font-size: 13px;
-    }
-
-    footer {
-      margin: 40px 0 14px;
-      color: var(--muted);
-      text-align: center;
-      font-size: 13px;
-    }
-
-    @media(max-width:750px) {
-      header {
-        grid-template-columns: auto 1fr;
-      }
-
-      .links {
-        grid-column: 1 / -1;
-      }
-
-      .links a { margin-left: 0; margin-right: 5px; }
-    }
-  </style>
-</head>
-
-<body>
-<div class="wrap">
-
-  <!-- HEADER -->
-  <header>
-    <img class="avatar"
-      src="headshot.png"
-      alt="Isabel White" />
-
-    <div class="title">
-      <h1>Isabel White</h1>
-      <p>Multimedia Producer • Creative Storyteller • Digital Media Graduate Student</p>
-    </div>
-
-    <nav class="links" aria-label="Social links">
-      <a href="assets/Isabel-White-Resume.pdf" target="_blank">Resume</a>
-      <a href="https://www.linkedin.com/in/isabelrwhite/" target="_blank">LinkedIn</a>
-      <a href="https://isabelwhiteportfolio.wixsite.com/portfolio" target="_blank">Portfolio</a>
-      <a href="mailto:YOUR_EMAIL_HERE">Email</a>
-    </nav>
-  </header>
-
-
-  <!-- INTRODUCTION -->
-  <section class="hero">
-    <h2>Hi, I'm Isabel! Welcome to my creative space.</h2>
-
-    <p>
-      I'm a multimedia producer and creative storyteller passionate about
-      bringing ideas to life through visual media, digital experiences,
-      and creative production.
-    </p>
-
-    <p class="intro">
-      With a background in Media Production and Management and a minor
-      in Business from the University of Central Florida, I'm currently
-      pursuing my M.A. in Digital Media at UCF. My work explores the
-      intersection of creativity, technology, storytelling, and audience
-      engagement.
-    </p>
-
-    <p class="intro">
-      From behind-the-scenes production and video editing to photography,
-      graphic design, and interactive media, I love finding new ways
-      to tell stories and create meaningful experiences.
-    </p>
-  </section>
-
-
-  <!-- PROJECT FILTERS -->
-  <h2 class="section-title">My Creative Work</h2>
-
-  <div class="tabs" role="tablist">
-    <button class="tab active" data-filter="all">All Projects</button>
-    <button class="tab" data-filter="p5">Creative Coding</button>
-    <button class="tab" data-filter="video">Video Production</button>
-    <button class="tab" data-filter="photo">Photography</button>
-    <button class="tab" data-filter="design">Graphic Design</button>
-    <button class="tab" data-filter="other">Other Work</button>
-  </div>
-
-  <section class="grid" id="grid" aria-live="polite"></section>
-
-
-  <!-- ABOUT -->
-  <section class="about">
-    <h2>A Little More About Me</h2>
-
-    <p>
-      I'm interested in the ways media, technology, and creativity
-      influence how people connect with stories. I enjoy working
-      collaboratively, developing creative concepts, producing
-      visual content, and bringing projects from an initial idea
-      to a finished product.
-    </p>
-
-    <p>
-      Outside of production, I'm interested in entertainment,
-      music, digital culture, social media, and the ever-evolving
-      creative industry.
-    </p>
-
-    <h3>Education</h3>
-
-    <p>
-      <strong>University of Central Florida</strong><br>
-      M.A. in Digital Media — Current Graduate Student<br>
-      B.A. in Media Production and Management<br>
-      Minor in Business
-    </p>
-
-    <h3>Experience & Creative Skills</h3>
-
-    <div class="skills">
-      <span class="skill">Video Production</span>
-      <span class="skill">Video Editing</span>
-      <span class="skill">Photography</span>
-      <span class="skill">Creative Direction</span>
-      <span class="skill">Graphic Design</span>
-      <span class="skill">Social Media Strategy</span>
-      <span class="skill">Content Production</span>
-      <span class="skill">Event Production</span>
-      <span class="skill">Interactive Media</span>
-      <span class="skill">Creative Coding</span>
-      <span class="skill">Storytelling</span>
-      <span class="skill">Project Management</span>
-    </div>
-
-    <h3>Software & Tools</h3>
-
-    <div class="skills">
-      <span class="skill">Adobe Premiere Pro</span>
-      <span class="skill">Canva</span>
-      <span class="skill">p5.js</span>
-      <span class="skill">Max/MSP</span>
-      <span class="skill">iMovie</span>
-      <span class="skill">DSLR Photography</span>
-    </div>
-
-    <h3>Professional Experience</h3>
-
-    <p>
-      <strong>UCF Athletics</strong> — Technical Director / Production Intern
-      <br>
-      <strong>Campus Activities Board (CAB)</strong> — Content Manager
-      <br>
-      <strong>WUCF PBS</strong> — Digital Media / Digital Production Intern
-      <br>
-      <strong>Her Campus UCF</strong> — Senior Editor & Chapter Editor
-      <br>
-      <strong>Orlando Fringe</strong> — Administrative & Production/Marketing Intern
-    </p>
-  </section>
-
-
-  <!-- FOOTER -->
-  <footer>
-    © <span id="year"></span> Isabel White • Designed with HTML, CSS &amp; JavaScript
-  </footer>
-
-</div>
-
-
-<script>
-
-// ======================================================
-// PROJECTS
-// Add your own project links and images below.
-// ======================================================
-
-const PROJECTS = [
-
-  {
-    title: "The Developing Room",
-    type: "p5",
-    category: "p5",
-    img: "TheDevelopingRoomCover.png",
-    link: "https://isabelwhite19.github.io/The-Developing-Room/",
-    desc: "An interactive browser-based darkroom experience guiding users through analog film processing stages with step-by-step visual cues, timers, and clean instructional graphics.",
-    tags: ["p5.js", "Creative Coding", "Interactive Media"]
-  },
-
-  {
-    title: "Weather of Regret",
-    type: "p5",
-    category: "p5",
-    img: "WeatherofRegretCover.png",
-    link: "https://isabelwhite19.github.io/Weather-of-Regret/",
-    desc: "An interactive exploration of emotional landscapes, memory, and unpredictability. Seven personal memories influence randomized atmospheric compositions, creating a different experience with every viewing.",
-    tags: ["p5.js", "Creative Coding", "Interactive Media"]
-  },
-
-  {
-    title: "Claw & Order: Special Cheese Unit",
-    type: "p5",
-    category: "p5",
-    img: "Claw&OrderCover.png",
-    link: "https://isabelwhite19.github.io/Claw-Order-Special-Cheese-Unit/",
-    desc: "A multi-level top-down stealth game where players draw movement paths to sneak past patrolling cats, navigate themed environments, and recover cheese.",
-    tags: ["p5.js", "Game Design", "Creative Coding"]
-  },
-
-  {
-    title: "Max Interactive Music Patch",
-    type: "other",
-    category: "p5",
-    img: "assets/max-patch.jpg",
-    link: "",
-    desc: "An interactive audiovisual experiment created in Max, exploring the relationship between music, sound, and digital interaction.",
-    tags: ["Max/MSP", "Interactive Art", "Sound"]
-  },
-
-  {
-    title: "After The Show",
-    type: "other",
-    category: "video",
-    img: "assets/after-the-show.jpg",
-    link: "",
-    desc: "A creative media project showcasing storytelling through video production and post-production.",
-    tags: ["Video Production", "Editing", "Storytelling"]
-  },
-
-  {
-    title: "CAB Creative Productions",
-    type: "other",
-    category: "video",
-    img: "assets/cab-production.jpg",
-    link: "",
-    desc: "Promotional video production and creative content for UCF Campus Activities Board events, including Pegasus Palooza, UCFest, and Fright Knight.",
-    tags: ["Content Production", "Video", "Social Media"]
-  },
-
-  {
-    title: "WUCF Video Editing",
-    type: "other",
-    category: "video",
-    img: "assets/wucf.jpg",
-    link: "",
-    desc: "Video editing and digital media content created for WUCF, a PBS-affiliated public media station.",
-    tags: ["Premiere Pro", "Post-Production", "Public Media"]
-  },
-
-  {
-    title: "Event & Concert Photography",
-    type: "other",
-    category: "photo",
-    img: "assets/event-photography.jpg",
-    link: "",
-    desc: "Capturing live events, performances, and memorable moments through event and concert photography.",
-    tags: ["Photography", "Events", "Visual Storytelling"]
-  },
-
-  {
-    title: "Creative Direction & Fashion",
-    type: "other",
-    category: "photo",
-    img: "assets/fashion-photography.jpg",
-    link: "",
-    desc: "Creative concepts, visual direction, and photography exploring fashion, aesthetics, and visual identity.",
-    tags: ["Creative Direction", "Photography", "Fashion"]
-  },
-
-  {
-    title: "Graphic Design & Branding",
-    type: "other",
-    category: "design",
-    img: "assets/graphic-design.jpg",
-    link: "",
-    desc: "Visual design, promotional graphics, and digital assets developed for creative campaigns and events.",
-    tags: ["Graphic Design", "Canva", "Branding"]
-  },
-
-  {
-    title: "Her Campus Editorial",
-    type: "other",
-    category: "other",
-    img: "assets/her-campus.jpg",
-    link: "",
-    desc: "Editorial writing, content development, and editing for a collegiate media publication, collaborating with writers and editors.",
-    tags: ["Editorial", "Writing", "Content Strategy"]
-  }
-
-];
-
-
-// ======================================================
-// RENDER PROJECT CARDS
-// ======================================================
-
-const grid = document.getElementById("grid");
-const tabs = document.querySelectorAll(".tab");
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-let currentFilter = "all";
-
-
-function createCard(project) {
-
-  const card = document.createElement("article");
-  card.className = "card";
-
-  const thumb = document.createElement("div");
-  thumb.className = "thumb";
-
-  const badge = document.createElement("span");
-  badge.className = "badge";
-  badge.textContent = project.category === "p5"
-    ? "Creative Coding"
-    : project.category === "video"
-    ? "Video Production"
-    : project.category === "photo"
-    ? "Photography"
-    : project.category === "design"
-    ? "Graphic Design"
-    : "Creative Project";
-
-  thumb.appendChild(badge);
-
-  const img = document.createElement("img");
-  img.src = project.img;
-  img.alt = project.title;
-
-  img.onerror = () => {
-    img.style.display = "none";
-  };
-
-  thumb.appendChild(img);
-
-  const body = document.createElement("div");
-  body.className = "body";
-
-  const title = document.createElement("h3");
-  title.textContent = project.title;
-
-  const description = document.createElement("p");
-  description.textContent = project.desc;
-
-  body.appendChild(title);
-  body.appendChild(description);
-
-  if (project.tags?.length) {
-
-    const tags = document.createElement("div");
-    tags.className = "tags";
-
-    project.tags.forEach(tag => {
-
-      const span = document.createElement("span");
-      span.className = "tag";
-      span.textContent = tag;
-
-      tags.appendChild(span);
-
-    });
-
-    body.appendChild(tags);
-  }
-
-  card.appendChild(thumb);
-  card.appendChild(body);
-
-  if (project.link) {
-    card.style.cursor = "pointer";
-
-    card.addEventListener("click", () => {
-      window.open(project.link, "_blank", "noopener");
-    });
-  }
-
-  return card;
-}
-
-
-// ======================================================
-// FILTER PROJECTS
-// ======================================================
-
-function renderProjects() {
-
-  grid.innerHTML = "";
-
-  const filtered = PROJECTS.filter(project =>
-    currentFilter === "all" ||
-    project.category === currentFilter
-  );
-
-  filtered.forEach(project => {
-    grid.appendChild(createCard(project));
-  });
-
-}
-
-renderProjects();
-
-
-// ======================================================
-// TAB INTERACTIONS
-// ======================================================
-
-tabs.forEach(tab => {
-
-  tab.addEventListener("click", () => {
-
-    tabs.forEach(item => {
-      item.classList.remove("active");
-      item.setAttribute("aria-selected", "false");
-    });
-
-    tab.classList.add("active");
-    tab.setAttribute("aria-selected", "true");
-
-    currentFilter = tab.dataset.filter;
-
-    renderProjects();
-
-  });
-
-});
-
-</script>
-
-</body>
-</html>    a:hover { text-decoration: underline; }
-
-    .wrap {
-      max-width: 1100px;
-      margin: auto;
-      padding: 28px;
-    }
-
-    header {
-      display: grid;
-      gap: 16px;
-      align-items: center;
-      grid-template-columns: auto 1fr auto;
-    }
-
-    .avatar {
-      width: 76px;
-      height: 76px;
-      border-radius: 50%;
-      border: 2px solid rgba(255,255,255,.12);
-      box-shadow: var(--shadow);
-      object-fit: cover;
-    }
-
-    .title h1 {
-      font-size: 28px;
-      margin: 0;
-    }
-
-    .title p {
-      margin: 2px 0 0;
-      color: var(--muted);
-    }
-
-    .links a {
-      display: inline-block;
-      margin-left: 7px;
-      margin-bottom: 5px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: #141a22;
-      border: 1px solid rgba(255,255,255,.06);
-    }
-
-    .hero {
-      margin: 30px 0;
-      padding: 28px;
-      border-radius: var(--radius);
-      background:
-        radial-gradient(80% 100% at 0% 0%,rgba(109,214,255,.15),transparent 60%),
-        radial-gradient(80% 120% at 100% 0%,rgba(155,255,175,.12),transparent 60%),
-        var(--card);
-      box-shadow: var(--shadow);
-    }
-
-    .hero h2 {
-      margin: 0 0 10px;
-      font-size: 27px;
-    }
-
-    .hero p {
-      margin: 0;
-      color: var(--muted);
-      max-width: 800px;
-    }
-
-    .hero .intro {
-      margin-top: 14px;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 28px 0;
-    }
-
-    .tab {
-      padding: 9px 14px;
-      border-radius: 999px;
-      background: #151a22;
-      border: 1px solid rgba(255,255,255,.06);
-      cursor: pointer;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .tab.active {
-      background: linear-gradient(90deg,rgba(109,214,255,.2),rgba(155,255,175,.18));
-      color: var(--ink);
-      border-color: rgba(255,255,255,.14);
-    }
-
-    .grid {
-      display: grid;
-      gap: 18px;
-      grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,.06);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      transition: transform .2s ease;
-    }
-
-    .card:hover { transform: translateY(-4px); }
-
-    .thumb {
-      position: relative;
-      aspect-ratio: 16/10;
-      background: #0e1319;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .thumb iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      z-index: 2;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(0,0,0,.65);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255,255,255,.1);
-      font-size: 12px;
-    }
-
-    .body { padding: 16px 16px 20px; }
-
-    .body h3 {
-      margin: 0 0 7px;
-      font-size: 18px;
-    }
-
-    .body p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .tags {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-
-    .tag {
-      font-size: 12px;
-      color: var(--muted);
-      padding: 4px 9px;
-      border: 1px solid rgba(255,255,255,.08);
-      border-radius: 999px;
-    }
-
-    .section-title {
-      margin: 38px 0 14px;
-      font-size: 22px;
-    }
-
-    .about {
-      background: var(--card);
-      padding: 24px;
-      border-radius: var(--radius);
-      margin-top: 35px;
-      box-shadow: var(--shadow);
-    }
-
-    .about p { color: var(--muted); }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 15px;
-    }
-
-    .skill {
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: #19212b;
-      color: var(--ink);
-      font-size: 13px;
-    }
-
-    footer {
-      margin: 40px 0 14px;
-      color: var(--muted);
-      text-align: center;
-      font-size: 13px;
-    }
-
-    @media(max-width:750px) {
-      header {
-        grid-template-columns: auto 1fr;
-      }
-
-      .links {
-        grid-column: 1 / -1;
-      }
-
-      .links a { margin-left: 0; margin-right: 5px; }
-    }
-  </style>
-</head>
-
-<body>
-<div class="wrap">
-
-  <!-- HEADER -->
-  <header>
-    <img class="avatar"
-      src="assets/isabel-photo.jpg"
-      alt="Isabel White" />
-
-    <div class="title">
-      <h1>Isabel White</h1>
-      <p>Multimedia Producer • Creative Storyteller • Digital Media Graduate Student</p>
-    </div>
-
-    <nav class="links" aria-label="Social links">
-      <a href="assets/Isabel-White-Resume.pdf" target="_blank">Resume</a>
-      <a href="https://www.linkedin.com/in/isabelrwhite/" target="_blank">LinkedIn</a>
-      <a href="https://isabelwhiteportfolio.wixsite.com/portfolio" target="_blank">Portfolio</a>
-      <a href="mailto:YOUR_EMAIL_HERE">Email</a>
-    </nav>
-  </header>
-
-
-  <!-- INTRODUCTION -->
-  <section class="hero">
-    <h2>Hi, I'm Isabel! Welcome to my creative space.</h2>
-
-    <p>
-      I'm a multimedia producer and creative storyteller passionate about
-      bringing ideas to life through visual media, digital experiences,
-      and creative production.
-    </p>
-
-    <p class="intro">
-      With a background in Media Production and Management and a minor
-      in Business from the University of Central Florida, I'm currently
-      pursuing my M.A. in Digital Media at UCF. My work explores the
-      intersection of creativity, technology, storytelling, and audience
-      engagement.
-    </p>
-
-    <p class="intro">
-      From behind-the-scenes production and video editing to photography,
-      graphic design, and interactive media, I love finding new ways
-      to tell stories and create meaningful experiences.
-    </p>
-  </section>
-
-
-  <!-- PROJECT FILTERS -->
-  <h2 class="section-title">My Creative Work</h2>
-
-  <div class="tabs" role="tablist">
-    <button class="tab active" data-filter="all">All Projects</button>
-    <button class="tab" data-filter="p5">Creative Coding</button>
-    <button class="tab" data-filter="video">Video Production</button>
-    <button class="tab" data-filter="photo">Photography</button>
-    <button class="tab" data-filter="design">Graphic Design</button>
-    <button class="tab" data-filter="other">Other Work</button>
-  </div>
-
-  <section class="grid" id="grid" aria-live="polite"></section>
-
-
-  <!-- ABOUT -->
-  <section class="about">
-    <h2>A Little More About Me</h2>
-
-    <p>
-      I'm interested in the ways media, technology, and creativity
-      influence how people connect with stories. I enjoy working
-      collaboratively, developing creative concepts, producing
-      visual content, and bringing projects from an initial idea
-      to a finished product.
-    </p>
-
-    <p>
-      Outside of production, I'm interested in entertainment,
-      music, digital culture, social media, and the ever-evolving
-      creative industry.
-    </p>
-
-    <h3>Education</h3>
-
-    <p>
-      <strong>University of Central Florida</strong><br>
-      M.A. in Digital Media — Current Graduate Student<br>
-      B.A. in Media Production and Management<br>
-      Minor in Business
-    </p>
-
-    <h3>Experience & Creative Skills</h3>
-
-    <div class="skills">
-      <span class="skill">Video Production</span>
-      <span class="skill">Video Editing</span>
-      <span class="skill">Photography</span>
-      <span class="skill">Creative Direction</span>
-      <span class="skill">Graphic Design</span>
-      <span class="skill">Social Media Strategy</span>
-      <span class="skill">Content Production</span>
-      <span class="skill">Event Production</span>
-      <span class="skill">Interactive Media</span>
-      <span class="skill">Creative Coding</span>
-      <span class="skill">Storytelling</span>
-      <span class="skill">Project Management</span>
-    </div>
-
-    <h3>Software & Tools</h3>
-
-    <div class="skills">
-      <span class="skill">Adobe Premiere Pro</span>
-      <span class="skill">Canva</span>
-      <span class="skill">p5.js</span>
-      <span class="skill">Max/MSP</span>
-      <span class="skill">iMovie</span>
-      <span class="skill">DSLR Photography</span>
-    </div>
-
-    <h3>Professional Experience</h3>
-
-    <p>
-      <strong>UCF Athletics</strong> — Technical Director / Production Intern
-      <br>
-      <strong>Campus Activities Board (CAB)</strong> — Content Manager
-      <br>
-      <strong>WUCF PBS</strong> — Digital Media / Digital Production Intern
-      <br>
-      <strong>Her Campus UCF</strong> — Senior Editor & Chapter Editor
-      <br>
-      <strong>Orlando Fringe</strong> — Administrative & Production/Marketing Intern
-    </p>
-  </section>
-
-
-  <!-- FOOTER -->
-  <footer>
-    © <span id="year"></span> Isabel White • Designed with HTML, CSS &amp; JavaScript
-  </footer>
-
-</div>
-
-
-<script>
-
-// ======================================================
-// PROJECTS
-// Add your own project links and images below.
-// ======================================================
-
-const PROJECTS = [
-
-  {
-    title: "The Developing Room",
-    type: "p5",
-    category: "p5",
-    img: "TheDevelopingRoomCover.png",
-    link: "https://isabelwhite19.github.io/The-Developing-Room/",
-    desc: "An interactive browser-based darkroom experience guiding users through analog film processing stages with step-by-step visual cues, timers, and clean instructional graphics.",
-    tags: ["p5.js", "Creative Coding", "Interactive Media"]
-  },
-
-  {
-    title: "Weather of Regret",
-    type: "p5",
-    category: "p5",
-    img: "WeatherofRegretCover.png",
-    link: "https://isabelwhite19.github.io/Weather-of-Regret/",
-    desc: "An interactive exploration of emotional landscapes, memory, and unpredictability. Seven personal memories influence randomized atmospheric compositions, creating a different experience with every viewing.",
-    tags: ["p5.js", "Creative Coding", "Interactive Media"]
-  },
-
-  {
-    title: "Claw & Order: Special Cheese Unit",
-    type: "p5",
-    category: "p5",
-    img: "Claw&OrderCover.png",
-    link: "https://isabelwhite19.github.io/Claw-Order-Special-Cheese-Unit/",
-    desc: "A multi-level top-down stealth game where players draw movement paths to sneak past patrolling cats, navigate themed environments, and recover cheese.",
-    tags: ["p5.js", "Game Design", "Creative Coding"]
-  },
-
-  {
-    title: "Max Interactive Music Patch",
-    type: "other",
-    category: "p5",
-    img: "assets/max-patch.jpg",
-    link: "",
-    desc: "An interactive audiovisual experiment created in Max, exploring the relationship between music, sound, and digital interaction.",
-    tags: ["Max/MSP", "Interactive Art", "Sound"]
-  },
-
-  {
-    title: "After The Show",
-    type: "other",
-    category: "video",
-    img: "assets/after-the-show.jpg",
-    link: "",
-    desc: "A creative media project showcasing storytelling through video production and post-production.",
-    tags: ["Video Production", "Editing", "Storytelling"]
-  },
-
-  {
-    title: "CAB Creative Productions",
-    type: "other",
-    category: "video",
-    img: "assets/cab-production.jpg",
-    link: "",
-    desc: "Promotional video production and creative content for UCF Campus Activities Board events, including Pegasus Palooza, UCFest, and Fright Knight.",
-    tags: ["Content Production", "Video", "Social Media"]
-  },
-
-  {
-    title: "WUCF Video Editing",
-    type: "other",
-    category: "video",
-    img: "assets/wucf.jpg",
-    link: "",
-    desc: "Video editing and digital media content created for WUCF, a PBS-affiliated public media station.",
-    tags: ["Premiere Pro", "Post-Production", "Public Media"]
-  },
-
-  {
-    title: "Event & Concert Photography",
-    type: "other",
-    category: "photo",
-    img: "assets/event-photography.jpg",
-    link: "",
-    desc: "Capturing live events, performances, and memorable moments through event and concert photography.",
-    tags: ["Photography", "Events", "Visual Storytelling"]
-  },
-
-  {
-    title: "Creative Direction & Fashion",
-    type: "other",
-    category: "photo",
-    img: "assets/fashion-photography.jpg",
-    link: "",
-    desc: "Creative concepts, visual direction, and photography exploring fashion, aesthetics, and visual identity.",
-    tags: ["Creative Direction", "Photography", "Fashion"]
-  },
-
-  {
-    title: "Graphic Design & Branding",
-    type: "other",
-    category: "design",
-    img: "assets/graphic-design.jpg",
-    link: "",
-    desc: "Visual design, promotional graphics, and digital assets developed for creative campaigns and events.",
-    tags: ["Graphic Design", "Canva", "Branding"]
-  },
-
-  {
-    title: "Her Campus Editorial",
-    type: "other",
-    category: "other",
-    img: "assets/her-campus.jpg",
-    link: "",
-    desc: "Editorial writing, content development, and editing for a collegiate media publication, collaborating with writers and editors.",
-    tags: ["Editorial", "Writing", "Content Strategy"]
-  }
-
-];
-
-
-// ======================================================
-// RENDER PROJECT CARDS
-// ======================================================
-
-const grid = document.getElementById("grid");
-const tabs = document.querySelectorAll(".tab");
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-let currentFilter = "all";
-
-
-function createCard(project) {
-
-  const card = document.createElement("article");
-  card.className = "card";
-
-  const thumb = document.createElement("div");
-  thumb.className = "thumb";
-
-  const badge = document.createElement("span");
-  badge.className = "badge";
-  badge.textContent = project.category === "p5"
-    ? "Creative Coding"
-    : project.category === "video"
-    ? "Video Production"
-    : project.category === "photo"
-    ? "Photography"
-    : project.category === "design"
-    ? "Graphic Design"
-    : "Creative Project";
-
-  thumb.appendChild(badge);
-
-  const img = document.createElement("img");
-  img.src = project.img;
-  img.alt = project.title;
-
-  img.onerror = () => {
-    img.style.display = "none";
-  };
-
-  thumb.appendChild(img);
-
-  const body = document.createElement("div");
-  body.className = "body";
-
-  const title = document.createElement("h3");
-  title.textContent = project.title;
-
-  const description = document.createElement("p");
-  description.textContent = project.desc;
-
-  body.appendChild(title);
-  body.appendChild(description);
-
-  if (project.tags?.length) {
-
-    const tags = document.createElement("div");
-    tags.className = "tags";
-
-    project.tags.forEach(tag => {
-
-      const span = document.createElement("span");
-      span.className = "tag";
-      span.textContent = tag;
-
-      tags.appendChild(span);
-
-    });
-
-    body.appendChild(tags);
-  }
-
-  card.appendChild(thumb);
-  card.appendChild(body);
-
-  if (project.link) {
-    card.style.cursor = "pointer";
-
-    card.addEventListener("click", () => {
-      window.open(project.link, "_blank", "noopener");
-    });
-  }
-
-  return card;
-}
-
-
-// ======================================================
-// FILTER PROJECTS
-// ======================================================
-
-function renderProjects() {
-
-  grid.innerHTML = "";
-
-  const filtered = PROJECTS.filter(project =>
-    currentFilter === "all" ||
-    project.category === currentFilter
-  );
-
-  filtered.forEach(project => {
-    grid.appendChild(createCard(project));
-  });
-
-}
-
-renderProjects();
-
-
-// ======================================================
-// TAB INTERACTIONS
-// ======================================================
-
-tabs.forEach(tab => {
-
-  tab.addEventListener("click", () => {
-
-    tabs.forEach(item => {
-      item.classList.remove("active");
-      item.setAttribute("aria-selected", "false");
-    });
-
-    tab.classList.add("active");
-    tab.setAttribute("aria-selected", "true");
-
-    currentFilter = tab.dataset.filter;
-
-    renderProjects();
-
-  });
-
-});
-
 </script>
 
 </body>
