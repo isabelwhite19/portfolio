@@ -5,261 +5,551 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <title>Isabel White | Creative Coding Portfolio</title>
-
   <meta name="description" content="Isabel White's creative coding portfolio featuring p5.js sketches, WebGL scenes, and interactive media." />
+
+  <!-- Editorial + Technical Font Pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #0b0d10;
-      --card: #11151a;
-      --ink: #e8eef6;
-      --muted: #b0b8c3;
+      --bg: #080a0e;
+      --surface: rgba(17, 21, 29, 0.72);
+      --surface-solid: #11151d;
+      --ink: #f0f4f8;
+      --muted: #9aa5b4;
       --pop: #6dd6ff;
       --accent: #9bffaf;
-      --radius: 18px;
-      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --lavender: #c4b5fd;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(109, 214, 255, 0.45);
+      --radius: 20px;
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     html, body {
       margin: 0;
-      background: linear-gradient(180deg,#0b0d10,#0e1116);
+      min-height: 100%;
+      background-color: var(--bg);
       color: var(--ink);
-      font: 16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Interactive Generative Background Canvas */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    /* Subtle Analog Film Grain Overlay */
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Soft Ambient Light Orbs */
+    .ambient-glow {
+      position: fixed;
+      top: -15%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(109, 214, 255, 0.12) 0%, rgba(196, 181, 253, 0.06) 45%, transparent 70%);
+      filter: blur(60px);
+      z-index: 0;
+      pointer-events: none;
     }
 
     a {
       color: var(--pop);
       text-decoration: none;
+      transition: color 0.2s ease;
     }
 
-    a:hover { text-decoration: underline; }
+    a:hover {
+      color: var(--accent);
+    }
 
     .wrap {
-      max-width: 1100px;
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
       margin: auto;
-      padding: 28px;
+      padding: 36px 28px;
     }
 
+    /* HEADER */
     header {
       display: grid;
-      gap: 16px;
+      gap: 20px;
       align-items: center;
       grid-template-columns: auto 1fr auto;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .avatar-ring {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--pop), var(--lavender), var(--accent));
+      box-shadow: 0 8px 25px rgba(109, 214, 255, 0.2);
     }
 
     .avatar {
-      width: 76px;
-      height: 76px;
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
-      border: 2px solid rgba(255,255,255,.12);
-      box-shadow: var(--shadow);
       object-fit: cover;
+      display: block;
+      background: var(--surface-solid);
     }
 
     .title h1 {
-      font-size: 28px;
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
       margin: 0;
     }
 
     .title p {
-      margin: 2px 0 0;
+      margin: 4px 0 0;
       color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      letter-spacing: 0.02em;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .links a {
-      display: inline-block;
-      margin-left: 7px;
-      margin-bottom: 5px;
-      padding: 8px 12px;
+      padding: 8px 15px;
       border-radius: 999px;
-      background: #141a22;
-      border: 1px solid rgba(255,255,255,.06);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+      transition: all 0.25s ease;
     }
 
+    .links a:hover {
+      background: rgba(109, 214, 255, 0.12);
+      border-color: var(--border-hover);
+      color: var(--pop);
+      transform: translateY(-1px);
+    }
+
+    /* HERO */
     .hero {
-      margin: 30px 0;
-      padding: 28px;
+      position: relative;
+      margin: 34px 0;
+      padding: 36px 38px;
       border-radius: var(--radius);
       background:
-        radial-gradient(80% 100% at 0% 0%,rgba(109,214,255,.15),transparent 60%),
-        radial-gradient(80% 120% at 100% 0%,rgba(155,255,175,.12),transparent 60%),
-        var(--card);
-      box-shadow: var(--shadow);
+        radial-gradient(90% 120% at 0% 0%, rgba(109, 214, 255, 0.14), transparent 55%),
+        radial-gradient(80% 120% at 100% 100%, rgba(155, 255, 175, 0.1), transparent 55%),
+        var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
     }
 
     .hero h2 {
-      margin: 0 0 10px;
-      font-size: 27px;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(32px, 4.5vw, 46px);
+      line-height: 1.15;
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+
+    .hero h2 em {
+      font-style: italic;
+      background: linear-gradient(90deg, var(--pop), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hero p {
       margin: 0;
       color: var(--muted);
-      max-width: 800px;
+      max-width: 760px;
+      font-size: 15.5px;
     }
 
     .hero .intro {
       margin-top: 14px;
     }
 
+    .hero a {
+      border-bottom: 1px solid rgba(109, 214, 255, 0.4);
+    }
+
+    /* BANNER */
     .other-work-banner {
-      margin-bottom: 24px;
-      padding: 18px 22px;
+      margin-bottom: 28px;
+      padding: 18px 24px;
       border-radius: var(--radius);
-      background: #141a22;
-      border: 1px solid rgba(109,214,255,.22);
+      background: linear-gradient(90deg, rgba(109, 214, 255, 0.07), rgba(196, 181, 253, 0.06));
+      border: 1px solid rgba(109, 214, 255, 0.22);
+      backdrop-filter: blur(10px);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      box-shadow: var(--shadow);
+      gap: 16px;
     }
 
     .other-work-banner p {
       margin: 0;
       color: var(--muted);
-      font-size: 15px;
-      max-width: 720px;
+      font-size: 14.5px;
+      max-width: 700px;
     }
 
     .other-work-banner strong {
       color: var(--ink);
+      font-weight: 600;
     }
 
     .btn-link {
-      display: inline-block;
-      padding: 9px 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
       border-radius: 999px;
-      background: linear-gradient(90deg,rgba(109,214,255,.22),rgba(155,255,175,.2));
-      border: 1px solid rgba(255,255,255,.14);
+      background: linear-gradient(135deg, rgba(109, 214, 255, 0.2), rgba(155, 255, 175, 0.18));
+      border: 1px solid rgba(255, 255, 255, 0.18);
       color: var(--ink);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       white-space: nowrap;
+      transition: all 0.25s ease;
     }
 
     .btn-link:hover {
-      text-decoration: none;
-      border-color: rgba(109,214,255,.45);
+      border-color: var(--pop);
+      color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(109, 214, 255, 0.2);
     }
 
+    /* SECTION HEADINGS */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 46px 0 18px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 34px;
+      margin: 0;
+      letter-spacing: 0.01em;
+    }
+
+    .section-count {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* PROJECT GRID */
     .grid {
       display: grid;
-      gap: 18px;
-      grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+      gap: 22px;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
     }
 
     .card {
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,.06);
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
       display: flex;
       flex-direction: column;
-      transition: transform .2s ease;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .card:hover { transform: translateY(-4px); }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-hover);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(109, 214, 255, 0.1);
+    }
 
     .thumb {
       position: relative;
-      aspect-ratio: 16/10;
-      background: #0e1319;
+      aspect-ratio: 16 / 10;
+      background: radial-gradient(circle at center, #18202c, #0c1017);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      border-bottom: 1px solid var(--border);
     }
 
     .thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card:hover .thumb img {
+      transform: scale(1.05);
     }
 
     .badge {
       position: absolute;
-      top: 10px;
-      left: 10px;
+      top: 12px;
+      left: 12px;
       z-index: 2;
-      padding: 6px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(0,0,0,.65);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255,255,255,.1);
-      font-size: 12px;
+      background: rgba(8, 10, 14, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--pop);
     }
 
-    .body { padding: 16px 16px 20px; }
+    .card-index {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.75);
+      background: rgba(8, 10, 14, 0.6);
+      padding: 4px 8px;
+      border-radius: 6px;
+      backdrop-filter: blur(6px);
+    }
+
+    .body {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .body-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
 
     .body h3 {
-      margin: 0 0 7px;
-      font-size: 18px;
+      margin: 0;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: color 0.2s ease;
+    }
+
+    .card:hover .body h3 {
+      color: var(--pop);
+    }
+
+    .arrow-icon {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      color: var(--muted);
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .card:hover .arrow-icon {
+      color: var(--accent);
+      transform: translate(3px, -3px);
     }
 
     .body p {
       margin: 0;
       color: var(--muted);
       font-size: 14px;
+      line-height: 1.6;
+      flex: 1;
     }
 
     .tags {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-      margin-top: 12px;
+      margin-top: 16px;
     }
 
     .tag {
-      font-size: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
       color: var(--muted);
-      padding: 4px 9px;
-      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 4px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 999px;
     }
 
-    .section-title {
-      margin: 38px 0 14px;
-      font-size: 22px;
-    }
-
+    /* ABOUT SECTION */
     .about {
-      background: var(--card);
-      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      padding: 32px 34px;
       border-radius: var(--radius);
-      margin-top: 35px;
-      box-shadow: var(--shadow);
+      margin-top: 48px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
-    .about p { color: var(--muted); }
+    .about h2 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 34px;
+      margin: 0 0 12px;
+    }
+
+    .about > p {
+      color: var(--muted);
+      max-width: 780px;
+      margin-top: 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .about h3 {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--pop);
+      margin: 0 0 12px;
+    }
+
+    .about-block + .about-block {
+      margin-top: 24px;
+    }
+
+    .edu-item, .exp-list li {
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .edu-item strong, .exp-list strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .exp-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .exp-list li {
+      padding-left: 14px;
+      border-left: 2px solid rgba(109, 214, 255, 0.25);
+    }
 
     .skills {
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 15px;
+      gap: 8px;
     }
 
     .skill {
-      padding: 7px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
-      background: #19212b;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
       color: var(--ink);
-      font-size: 13px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
+    .skill:hover {
+      border-color: rgba(155, 255, 175, 0.4);
+      background: rgba(155, 255, 175, 0.08);
+    }
+
+    /* FOOTER */
     footer {
-      margin: 40px 0 14px;
+      margin: 46px 0 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
       color: var(--muted);
       text-align: center;
-      font-size: 13px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
     }
 
-    @media(max-width:750px) {
+    @media (max-width: 780px) {
       header {
         grid-template-columns: auto 1fr;
       }
@@ -268,250 +558,356 @@
         grid-column: 1 / -1;
       }
 
-      .links a { margin-left: 0; margin-right: 5px; }
+      .hero {
+        padding: 26px 22px;
+      }
+
+      .about {
+        padding: 24px 22px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 
 <body>
-<div class="wrap">
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
 
-  <!-- HEADER -->
-  <header>
-    <img class="avatar"
-      src="headshot.png"
-      alt="Isabel White" />
+  <div class="wrap">
 
-    <div class="title">
-      <h1>Isabel White</h1>
-      <p>Creative Coder • Interactive Media • Digital Media Graduate Student</p>
+    <!-- HEADER -->
+    <header>
+      <div class="avatar-ring">
+        <img class="avatar" src="headshot.png" alt="Isabel White" />
+      </div>
+
+      <div class="title">
+        <h1>Isabel White</h1>
+        <p>Creative Coder • Interactive Media • Digital Media Graduate Student</p>
+      </div>
+
+      <nav class="links" aria-label="Social links">
+        <a href="IsabelWhiteResume.pdf" target="_blank">Resume</a>
+        <a href="https://www.linkedin.com/in/isabelrwhite/" target="_blank">LinkedIn</a>
+        <a href="https://isabelwhiteportfolio.wixsite.com/portfolio" target="_blank">Portfolio</a>
+        <a href="mailto:is157266@ucf.edu">Email</a>
+      </nav>
+    </header>
+
+    <!-- INTRODUCTION -->
+    <section class="hero">
+      <div class="eyebrow">Interactive Sketches &amp; Playable Worlds</div>
+      <h2>Hi, I'm Isabel — welcome to my <em>creative coding</em> space.</h2>
+
+      <p>
+        This page highlights my creative coding projects, interactive sketches,
+        and audiovisual experiments built with p5.js and WebGL.
+      </p>
+
+      <p class="intro">
+        I'm pursuing my M.A. in Digital Media at the University of Central
+        Florida (with a B.A. in Media Production and Management and a minor
+        in Business), exploring how code, interaction, and visual design can
+        create expressive digital experiences.
+      </p>
+
+      <p class="intro">
+        Looking for my video production, photography, graphic design, and
+        editorial work? You can find all of my non-coding creative work on my
+        main <a href="https://isabelwhiteportfolio.wixsite.com/portfolio" target="_blank">portfolio website</a>.
+      </p>
+    </section>
+
+    <!-- CODING PROJECTS -->
+    <div class="section-header">
+      <h2 class="section-title">Selected Coding Work</h2>
+      <span class="section-count" id="project-count">05 SKETCHES</span>
     </div>
 
-    <nav class="links" aria-label="Social links">
-      <a href="IsabelWhiteResume.pdf" target="_blank">Resume</a>
-      <a href="https://www.linkedin.com/in/isabelrwhite/" target="_blank">LinkedIn</a>
-      <a href="https://isabelwhiteportfolio.wixsite.com/portfolio" target="_blank">Portfolio</a>
-      <a href="mailto:is157266@ucf.edu">Email</a>
-    </nav>
-  </header>
+    <div class="other-work-banner" role="note">
+      <p>
+        <strong>All other creative work lives on my main portfolio site:</strong>
+        Video production, photography, graphic design, and editorial projects are showcased over on my portfolio website.
+      </p>
+      <a class="btn-link" href="https://isabelwhiteportfolio.wixsite.com/portfolio" target="_blank">
+        Visit Main Portfolio <span>↗</span>
+      </a>
+    </div>
 
+    <section class="grid" id="grid" aria-live="polite"></section>
 
-  <!-- INTRODUCTION -->
-  <section class="hero">
-    <h2>Hi, I'm Isabel! Welcome to my creative coding space.</h2>
+    <!-- ABOUT -->
+    <section class="about">
+      <h2>A Little More About Me</h2>
 
-    <p>
-      This page highlights my creative coding projects, interactive sketches,
-      and audiovisual experiments built with p5.js and WebGL.
-    </p>
+      <p>
+        I enjoy building interactive prototypes, generative visuals, games,
+        and sound-reactive sketches that invite people to explore and play.
+        My broader production, photography, and design work can be viewed on my
+        main <a href="https://isabelwhiteportfolio.wixsite.com/portfolio" target="_blank">portfolio website</a>.
+      </p>
 
-    <p class="intro">
-      I'm pursuing my M.A. in Digital Media at the University of Central
-      Florida (with a B.A. in Media Production and Management and a minor
-      in Business), exploring how code, interaction, and visual design can
-      create expressive digital experiences.
-    </p>
+      <div class="about-grid">
+        <div>
+          <div class="about-block">
+            <h3>Education</h3>
+            <p class="edu-item">
+              <strong>University of Central Florida</strong><br>
+              M.A. in Digital Media — Current Graduate Student<br>
+              B.A. in Media Production and Management<br>
+              Minor in Business
+            </p>
+          </div>
 
-    <p class="intro">
-      Looking for my video production, photography, graphic design, and
-      editorial work? You can find all of my non-coding creative work on my
-      main <a href="https://isabelwhiteportfolio.wixsite.com/portfolio" target="_blank">portfolio website</a>.
-    </p>
-  </section>
+          <div class="about-block">
+            <h3>Coding &amp; Interactive Skills</h3>
+            <div class="skills">
+              <span class="skill">p5.js</span>
+              <span class="skill">WebGL</span>
+              <span class="skill">Creative Coding</span>
+              <span class="skill">Interactive Media</span>
+              <span class="skill">Game Design</span>
+              <span class="skill">Audiovisual Experiments</span>
+            </div>
+          </div>
 
+          <div class="about-block">
+            <h3>Software &amp; Tools</h3>
+            <div class="skills">
+              <span class="skill">p5.js</span>
+              <span class="skill">Adobe Premiere Pro</span>
+              <span class="skill">Canva</span>
+              <span class="skill">DSLR Photography</span>
+            </div>
+          </div>
+        </div>
 
-  <!-- CODING PROJECTS -->
-  <h2 class="section-title">My Coding Work</h2>
+        <div>
+          <div class="about-block">
+            <h3>Professional Experience</h3>
+            <ul class="exp-list">
+              <li><strong>UCF Athletics</strong> — Technical Director / Production Intern</li>
+              <li><strong>Campus Activities Board (CAB)</strong> — Content Manager</li>
+              <li><strong>WUCF PBS</strong> — Digital Media / Digital Production Intern</li>
+              <li><strong>Her Campus UCF</strong> — Photography Coordinator &amp; Chapter Editor</li>
+              <li><strong>Orlando Fringe</strong> — Administrative Intern</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <div class="other-work-banner" role="note">
-    <p>
-      <strong>All other creative work lives on my main portfolio site:</strong>
-      Video production, photography, graphic design, and editorial projects are showcased over on my portfolio website.
-    </p>
-    <a class="btn-link" href="https://isabelwhiteportfolio.wixsite.com/portfolio" target="_blank">Visit Main Portfolio</a>
+    <!-- FOOTER -->
+    <footer>
+      © <span id="year"></span> Isabel White • Crafted with code • <a href="mailto:is157266@ucf.edu">is157266@ucf.edu</a>
+    </footer>
+
   </div>
 
-  <section class="grid" id="grid" aria-live="polite"></section>
+  <script>
+    const PROJECTS = [
+      {
+        title: "Banned Books Night Shift",
+        img: "BannedBooksNightShiftCover.png",
+        link: "https://isabelwhite19.github.io/Banned-Books-Night-Shift/",
+        desc: "A first-person culture jam browser game that turns routine library shelving into an act of resistance against book banning. Navigating after-hours stacks (A–Z), players confront caution-tape barriers, uncover real-world censorship histories behind targeted titles like The Bluest Eye, and restore silenced stories to public access.",
+        tags: ["p5.js", "Game Design", "Culture Jam", "Interactive Media"]
+      },
+      {
+        title: "The Developing Room",
+        img: "TheDevelopingRoomCover.png",
+        link: "https://isabelwhite19.github.io/The-Developing-Room/",
+        desc: "An interactive browser-based darkroom experience guiding users through analog film processing stages with step-by-step visual cues, timers, and clean instructional graphics.",
+        tags: ["p5.js", "Creative Coding", "Interactive Media"]
+      },
+      {
+        title: "Weather of Regret",
+        img: "WeatherofRegretCover.png",
+        link: "https://isabelwhite19.github.io/Weather-of-Regret/",
+        desc: "An interactive exploration of emotional landscapes, memory, and unpredictability. Seven personal memories influence randomized atmospheric compositions, creating a different experience with every viewing.",
+        tags: ["p5.js", "Creative Coding", "Interactive Media"]
+      },
+      {
+        title: "Claw & Order: Special Cheese Unit",
+        img: "Claw&OrderCover.png",
+        link: "https://isabelwhite19.github.io/Claw-Order-Special-Cheese-Unit/",
+        desc: "A multi-level top-down stealth game where players draw movement paths to sneak past patrolling cats, navigate themed environments, and recover cheese.",
+        tags: ["p5.js", "Game Design", "Creative Coding"]
+      },
+      {
+        title: "3D Moon",
+        img: "3DMoonCover.png",
+        link: "https://isabelwhite19.github.io/3D-Moon/",
+        desc: "An interactive 3D p5.js WebGL sky-orbit sketch around a procedurally textured moon with a background Earth, starfield, and ambient space audio.",
+        tags: ["p5.js", "3D / WebGL", "Creative Coding"]
+      }
+    ];
 
+    const grid = document.getElementById("grid");
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("project-count").textContent =
+      String(PROJECTS.length).padStart(2, "0") + " SKETCHES";
 
-  <!-- ABOUT -->
-  <section class="about">
-    <h2>A Little More About Me</h2>
+    function createCard(project, index) {
+      const card = document.createElement("article");
+      card.className = "card";
 
-    <p>
-      I enjoy building interactive prototypes, generative visuals, games,
-      and sound-reactive sketches that invite people to explore and play.
-      My broader production, photography, and design work can be viewed on my
-      main <a href="https://isabelwhiteportfolio.wixsite.com/portfolio" target="_blank">portfolio website</a>.
-    </p>
+      const thumb = document.createElement("div");
+      thumb.className = "thumb";
 
-    <h3>Education</h3>
+      const badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = project.tags.includes("3D / WebGL") ? "WebGL" : "p5.js";
+      thumb.appendChild(badge);
 
-    <p>
-      <strong>University of Central Florida</strong><br>
-      M.A. in Digital Media — Current Graduate Student<br>
-      B.A. in Media Production and Management<br>
-      Minor in Business
-    </p>
+      const num = document.createElement("span");
+      num.className = "card-index";
+      num.textContent = String(index + 1).padStart(2, "0");
+      thumb.appendChild(num);
 
-    <h3>Coding & Interactive Skills</h3>
+      const img = document.createElement("img");
+      img.src = project.img;
+      img.alt = project.title;
+      img.onerror = () => {
+        img.style.display = "none";
+      };
+      thumb.appendChild(img);
 
-    <div class="skills">
-      <span class="skill">p5.js</span>
-      <span class="skill">WebGL</span>
-      <span class="skill">Creative Coding</span>
-      <span class="skill">Interactive Media</span>
-      <span class="skill">Game Design</span>
-      <span class="skill">Audiovisual Experiments</span>
-    </div>
+      const body = document.createElement("div");
+      body.className = "body";
 
-    <h3>Software & Tools</h3>
+      const bodyTop = document.createElement("div");
+      bodyTop.className = "body-top";
 
-    <div class="skills">
-      <span class="skill">p5.js</span>
-      <span class="skill">Adobe Premiere Pro</span>
-      <span class="skill">Canva</span>
-      <span class="skill">DSLR Photography</span>
-    </div>
+      const title = document.createElement("h3");
+      title.textContent = project.title;
 
-    <h3>Professional Experience</h3>
+      const arrow = document.createElement("span");
+      arrow.className = "arrow-icon";
+      arrow.textContent = "↗";
 
-    <p>
-      <strong>UCF Athletics</strong> — Technical Director / Production Intern
-      <br>
-      <strong>Campus Activities Board (CAB)</strong> — Content Manager
-      <br>
-      <strong>WUCF PBS</strong> — Digital Media / Digital Production Intern
-      <br>
-      <strong>Her Campus UCF</strong> — Photography Coordinator & Chapter Editor
-      <br>
-      <strong>Orlando Fringe</strong> — Administrative Intern
-    </p>
-  </section>
+      bodyTop.appendChild(title);
+      bodyTop.appendChild(arrow);
 
+      const description = document.createElement("p");
+      description.textContent = project.desc;
 
-  <!-- FOOTER -->
-  <footer>
-    © <span id="year"></span> Isabel White • <a href="mailto:is157266@ucf.edu">is157266@ucf.edu</a>
-  </footer>
+      body.appendChild(bodyTop);
+      body.appendChild(description);
 
-</div>
+      if (project.tags?.length) {
+        const tags = document.createElement("div");
+        tags.className = "tags";
 
+        project.tags.forEach(tag => {
+          const span = document.createElement("span");
+          span.className = "tag";
+          span.textContent = tag;
+          tags.appendChild(span);
+        });
 
-<script>
-const PROJECTS = [
-  {
-    title: "Banned Books Night Shift",
-    img: "BannedBooksNightShiftCover.png",
-    link: "https://isabelwhite19.github.io/Banned-Books-Night-Shift/",
-    desc: "A first-person culture jam browser game that turns routine library shelving into an act of resistance against book banning. Navigating after-hours stacks (A–Z), players confront caution-tape barriers, uncover real-world censorship histories behind targeted titles like The Bluest Eye, and restore silenced stories to public access.",
-    tags: ["p5.js", "Game Design", "Culture Jam", "Interactive Media"]
-  },
-  {
-    title: "The Developing Room",
-    img: "TheDevelopingRoomCover.png",
-    link: "https://isabelwhite19.github.io/The-Developing-Room/",
-    desc: "An interactive browser-based darkroom experience guiding users through analog film processing stages with step-by-step visual cues, timers, and clean instructional graphics.",
-    tags: ["p5.js", "Creative Coding", "Interactive Media"]
-  },
-  {
-    title: "Weather of Regret",
-    img: "WeatherofRegretCover.png",
-    link: "https://isabelwhite19.github.io/Weather-of-Regret/",
-    desc: "An interactive exploration of emotional landscapes, memory, and unpredictability. Seven personal memories influence randomized atmospheric compositions, creating a different experience with every viewing.",
-    tags: ["p5.js", "Creative Coding", "Interactive Media"]
-  },
-  {
-    title: "Claw & Order: Special Cheese Unit",
-    img: "Claw&OrderCover.png",
-    link: "https://isabelwhite19.github.io/Claw-Order-Special-Cheese-Unit/",
-    desc: "A multi-level top-down stealth game where players draw movement paths to sneak past patrolling cats, navigate themed environments, and recover cheese.",
-    tags: ["p5.js", "Game Design", "Creative Coding"]
-  },
-  {
-    title: "3D Moon",
-    img: "3DMoonCover.png",
-    link: "https://isabelwhite19.github.io/3D-Moon/",
-    desc: "An interactive 3D p5.js WebGL sky-orbit sketch around a procedurally textured moon with a background Earth, starfield, and ambient space audio.",
-    tags: ["p5.js", "3D / WebGL", "Creative Coding"]
-  }
-];
+        body.appendChild(tags);
+      }
 
-const grid = document.getElementById("grid");
+      card.appendChild(thumb);
+      card.appendChild(body);
 
-document.getElementById("year").textContent = new Date().getFullYear();
+      if (project.link) {
+        card.style.cursor = "pointer";
+        card.addEventListener("click", () => {
+          window.open(project.link, "_blank", "noopener");
+        });
+      }
 
-function createCard(project) {
-  const card = document.createElement("article");
-  card.className = "card";
+      return card;
+    }
 
-  const thumb = document.createElement("div");
-  thumb.className = "thumb";
+    function renderProjects() {
+      grid.innerHTML = "";
+      PROJECTS.forEach((project, i) => {
+        grid.appendChild(createCard(project, i));
+      });
+    }
 
-  const badge = document.createElement("span");
-  badge.className = "badge";
-  badge.textContent = "p5.js";
+    renderProjects();
 
-  thumb.appendChild(badge);
+    /* Subtle Interactive Generative Constellation Canvas */
+    const canvas = document.getElementById("bg-canvas");
+    const ctx = canvas.getContext("2d");
+    let width, height, particles;
+    const mouse = { x: -9999, y: -9999 };
 
-  const img = document.createElement("img");
-  img.src = project.img;
-  img.alt = project.title;
-
-  img.onerror = () => {
-    img.style.display = "none";
-  };
-
-  thumb.appendChild(img);
-
-  const body = document.createElement("div");
-  body.className = "body";
-
-  const title = document.createElement("h3");
-  title.textContent = project.title;
-
-  const description = document.createElement("p");
-  description.textContent = project.desc;
-
-  body.appendChild(title);
-  body.appendChild(description);
-
-  if (project.tags?.length) {
-    const tags = document.createElement("div");
-    tags.className = "tags";
-
-    project.tags.forEach(tag => {
-      const span = document.createElement("span");
-      span.className = "tag";
-      span.textContent = tag;
-      tags.appendChild(span);
+    window.addEventListener("mousemove", e => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
     });
 
-    body.appendChild(tags);
-  }
+    function initCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const count = Math.min(55, Math.floor((width * height) / 24000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.6 + 0.8
+      }));
+    }
 
-  card.appendChild(thumb);
-  card.appendChild(body);
+    function drawCanvas() {
+      ctx.clearRect(0, 0, width, height);
 
-  if (project.link) {
-    card.style.cursor = "pointer";
-    card.addEventListener("click", () => {
-      window.open(project.link, "_blank", "noopener");
-    });
-  }
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
 
-  return card;
-}
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
 
-function renderProjects() {
-  grid.innerHTML = "";
-  PROJECTS.forEach(project => {
-    grid.appendChild(createCard(project));
-  });
-}
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(109, 214, 255, 0.45)";
+        ctx.fill();
 
-renderProjects();
-</script>
+        // Connect nearby particles
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 135) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(109, 214, 255, ${(1 - dist / 135) * 0.14})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
 
+        // Subtle connection to cursor
+        const mouseDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+        if (mouseDist < 170) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(155, 255, 175, ${(1 - mouseDist / 170) * 0.28})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+
+      requestAnimationFrame(drawCanvas);
+    }
+
+    window.addEventListener("resize", initCanvas);
+    initCanvas();
+    drawCanvas();
+  </script>
 </body>
 </html>
